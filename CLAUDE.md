@@ -28,6 +28,24 @@ que lo hizo; si la persona quiere cambiar algo, adelante, pero primero que sepa 
 Sigue estos pasos en orden. Después de cada uno di qué hiciste y qué sigue. Si algo falla, lee el
 mensaje completo antes de reintentar.
 
+**Si la instalación ya había empezado** (existe `config.local.json`, `.secrets/` o `cuaderno/`), no
+empieces de cero: corre `npm run doctor`, dile a la persona qué ya está, y sigue desde el primer
+`[falta]`. Lo que sale `[ok]` no se repite. El esquema de la base se puede aplicar dos veces sin romper
+nada; el usuario de la app y el cuaderno, no (no los vuelvas a crear si ya existen).
+
+**0. Conocerte (5 minutos).** Antes de tocar nada, platica con la persona. Son estas preguntas, de una
+en una y en su idioma; acepta respuestas cortas y no conviertas esto en un cuestionario:
+   - ¿Cómo te llamas, y con qué correo vas a entrar a la app?
+   - ¿A qué te dedicas, y qué proyectos o negocios traes ahorita?
+   - ¿En qué áreas divides tu vida? (si no sabe, propón `Trabajo` y `Personal`)
+   - ¿Cuándo y dónde se te ocurren las cosas: caminando, manejando, en la compu? ¿Con qué dictas?
+   - ¿Quieres llevar también tu salud (comida, peso, ejercicio) con fotos?
+   - ¿Qué te gustaría que esto te resolviera?
+
+   Resume en tres líneas lo que entendiste y que te corrija. Con eso llenas `config.local.json` (paso
+   4) y el cuaderno (paso 6) sin volver a preguntar. Si dicta en la calle y no tiene con qué, recomienda
+   Wispr Flow desde aquí.
+
 **Lo que hace falta:** Windows o Mac · Node 18 o más nuevo · Git · Claude Code · un teléfono para dictar.
 Cuentas gratis: **Supabase** (la base), **Cloudflare** (donde vive la app) y, recomendado, **GitHub**
 (para respaldar el cuaderno en un repo privado).
@@ -38,9 +56,9 @@ Cuentas gratis: **Supabase** (la base), **Cloudflare** (donde vive la app) y, re
    y te diga **la dirección** (`https://XXXX.supabase.co`): las letras `XXXX` son el `supabase_ref`.
 3. **Su access token.** Que cree uno en supabase.com/dashboard/account/tokens y **lo pegue en
    `.secrets/supabase-token.txt`** (crea tú la carpeta y el archivo vacío, y ábreselo). Nunca en el chat.
-4. **Su configuración.** Copia `config.ejemplo.json` a `config.local.json` y llénalo preguntándole: su
-   nombre, el correo con el que va a entrar, el `supabase_ref` y el nombre de su sitio
-   (`second-brain-<nombre>`; queda en `<nombre>.pages.dev`).
+4. **Su configuración.** Copia `config.ejemplo.json` a `config.local.json` y llénalo con lo del paso 0
+   (nombre y correo), el `supabase_ref` del paso 2 y el nombre de su sitio (propón
+   `second-brain-<nombre>`; queda en `<nombre>.pages.dev`).
 5. **La base.** Corre, en este orden:
    ```bash
    node herramientas/base.mjs aplicar
@@ -51,8 +69,9 @@ Cuentas gratis: **Supabase** (la base), **Cloudflare** (donde vive la app) y, re
 6. **El cuaderno.** Copia `plantilla-cuaderno/` a `cuaderno/`, entra y haz `git init` + un primer commit.
    Recomiéndale crear un repo **privado** en GitHub y subirlo (si usa el `gh` de GitHub, `gh repo create
    --private`). Si usa Obsidian, que abra `cuaderno/` como bóveda.
-   Pregúntale si quiere el **módulo de salud**; si no, borra `cuaderno/Notes/Salud/` y la sección
-   «Salud» de `cuaderno/CLAUDE.md`. Ofrécele cambiar las áreas (`Personal`, `Trabajo`) por las suyas.
+   Con lo del paso 0: llena la sección «0. Quién soy» de `cuaderno/CLAUDE.md`; crea en `cuaderno/Notes/`
+   una carpeta por cada área que dijo (y quita `Personal` o `Trabajo` si no las usa); y si no quiere
+   salud, borra `cuaderno/Notes/Salud/` y la sección «Salud» de `cuaderno/CLAUDE.md`.
 7. **Publicar la app.** `cd app && npm install`, luego `npx wrangler login` (abre el navegador para
    entrar a su Cloudflare) y desde la raíz `npm run publicar`. Al final sale su dirección.
 8. **El teléfono.** Que abra su dirección en el teléfono, entre con su correo y contraseña y la **agregue

@@ -8,6 +8,19 @@ Todo lo que escribas aquí va **en mi idioma y en mi voz**, no en la tuya.
 > Este archivo vino de la plantilla de Second Brain (Javier Nieto). Es tuyo: cámbialo como quieras.
 > Lo que está aquí es **como lo hacemos nosotros**; si algo no te sirve, quítalo.
 
+## 0. Quién soy
+
+*(Lo llena Claude en la entrevista de la instalación. Cámbialo cuando cambie tu vida.)*
+
+- **A qué me dedico:** …
+- **Los proyectos o negocios que traigo:** … *(son los `grupo` de mis pendientes)*
+- **Mis áreas:** … *(las carpetas de `Notes/` y las `area` de mis pendientes)*
+- **Cómo capturo:** … *(caminando, en el carro, en la compu; con qué dicto)*
+- **Salud:** sí / no
+- **Lo que quiero que esto me resuelva:** …
+
+Úsalo al procesar: para saber a qué proyecto va una nota, qué es un pendiente mío y qué consejo me sirve.
+
 ## 1. La idea
 
 **Capturar cuesta cero. Organizar pasa después.**

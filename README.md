@@ -26,6 +26,9 @@ MIT). — **Javier Nieto**
 
 Tus notas viven en **tu** base y en **tu** cuaderno. Nadie más las ve; yo tampoco.
 
+**¿Cómo se ve?** En [`ejemplos/`](ejemplos/) están las pantallas y una nota dictada **antes y después**
+de procesarla (de una persona inventada).
+
 ## Así lo uso yo
 
 - **Dicto caminando, en la mañana.** 20-30 minutos, 4 o 5 notas: lo que pienso hacer, lo que me preocupa,
@@ -71,6 +74,10 @@ Abre una **carpeta vacía** en Claude Code (en la terminal o en VS Code) y péga
 Instala Second Brain de https://github.com/javieranieto/second-brain-app en esta carpeta. Clónalo, sigue la sección «Instalar» de su CLAUDE.md paso por paso conmigo, y al final corre npm run doctor y dime qué quedó listo y qué me toca a mí.
 ```
 
+Primero te hace **cinco minutos de preguntas** (a qué te dedicas, en qué áreas divides tu vida, cómo
+capturas, si quieres llevar tu salud) y con eso deja tu cuaderno ajustado a ti. Si la instalación se
+corta, vuelve a pegarle lo mismo: revisa qué ya quedó y sigue desde ahí.
+
 Claude te va a pedir crear tus cuentas, pegar tu llave de Supabase **en un archivo** (nunca en el chat),
 y escribir tu contraseña **tú** en la terminal. Al final tienes tu app en `tu-nombre.pages.dev`, tu
 cuaderno en `cuaderno/`, y tu primera nota procesada.
@@ -100,6 +107,7 @@ app/                  la app (React + Supabase), se publica con: npm run publica
 supabase/esquema.sql  tablas, fotos y permisos por usuario
 herramientas/         lo que usa Claude: bajar notas, pendientes, publicar, doctor
 plantilla-cuaderno/   tu cuaderno de arranque (la instalación lo copia a cuaderno/)
+ejemplos/             cómo se ve: pantallas y una nota antes y después
 .claude/skills/       «procesa las notas»
 CLAUDE.md             las instrucciones para Claude: instalar y operar
 ```
